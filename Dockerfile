@@ -24,7 +24,7 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 # Install Node dependencies and build assets
-RUN npm ci && npm run build && rm -rf node_modules
+RUN npm ci --legacy-peer-deps && npm run build && rm -rf node_modules
 
 # Set Apache document root to public folder
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
